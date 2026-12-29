@@ -438,7 +438,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--electric-blue)}
     </nav>
 
     <div class="sidebar-foot">
-      <a class="btn btn-ghost btn-sm btn-block" href="../index.html" target="_blank" rel="noopener">View live portfolio ↗</a>
+      <a class="btn btn-ghost btn-sm btn-block" href="index.html" target="_blank" rel="noopener">View live portfolio ↗</a>
       <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn">Log out</button>
     </div>
   </aside>
@@ -623,6 +623,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--electric-blue)}
           <button class="btn btn-primary btn-sm" id="copyJsonBtn">Copy JSON</button>
           <button class="btn btn-ghost btn-sm" id="downloadJsonBtn">Download .json</button>
           <button class="btn btn-ghost btn-sm" id="refreshJsonBtn">Refresh preview</button>
+          <button class="btn btn-danger btn-sm" id="restoreBtn">Restore original content</button>
         </div>
         <pre class="code-block" id="jsonPreview"></pre>
 
@@ -703,66 +704,257 @@ const STORAGE_KEY = 'gm_dashboard_data_v1'; // local offline cache only
    exported JSON can be pasted straight back into it.
    ============================================================ */
 function defaultData(){
-  return {
-    profile:{ name:"Gamil Mamdouh Elgamil Asham", shortName:"Gamil Mamdouh", email:"your.email@example.com", photo:"" },
-    education:[
-      { id:"stem", title:"STEM Schools", org:"STEM Education Track", duration:"Ongoing", featured:false,
-        body:"Studying at STEM Schools, working on practical engineering, embedded systems, electronics, programming, and scientific projects rather than purely theoretical coursework.",
-        tags:["Engineering","Electronics","Programming","Scientific Projects"] },
-      { id:"deci", title:"Digital Egypt Cubs Initiative (DECI)", org:"Embedded Systems & Robotics Specialization", duration:"3 Years", featured:true,
-        body:"A three-year, practical technical training track specializing in Embedded Systems & Robotics — covering embedded systems, robotics, electronics, sensors, microcontrollers, programming, hardware and prototyping.",
-        tags:["Embedded Systems","Robotics","Electronics","Sensors","Microcontrollers","Prototyping"] },
-      { id:"continuous", title:"Continuous Learning", org:"Self-directed & project-based", duration:"Ongoing", featured:false,
-        body:"Extending embedded and robotics fundamentals into IoT, automation, and full web development — building complete projects end to end, from sensor to interface.",
-        tags:["IoT","Automation","Web Development"] }
-    ],
-    skills:[
-      { key:"embedded", name:"Embedded Systems", accent:"var(--electric-blue)", desc:"Low-level, sensor and microcontroller-driven development.",
-        items:["ESP32","Microcontrollers","Sensors","Hall Effect Sensors","Electronics","IoT","Embedded Programming","UART","I2C","SPI","PWM","ADC"] },
-      { key:"robotics", name:"Robotics", accent:"var(--teal)", desc:"Turning sensing into physical action and control.",
-        items:["Robotics","Sensors","Actuators","Control","Automation","Prototyping"] },
-      { key:"programming", name:"Programming", accent:"var(--indigo)", desc:"Languages used across embedded and web projects.",
-        items:["Python","C++","JavaScript","MicroPython","HTML","CSS"] },
-      { key:"web", name:"Web Development", accent:"var(--pink)", desc:"Building the interfaces and platforms on top of hardware projects.",
-        items:["Frontend","Backend","Responsive Design","Database Applications","UI/UX"] }
-    ],
-    services:[
-      { name:"Embedded Systems Development", desc:"Sensor and microcontroller-based builds, from prototype to working device." },
-      { name:"Robotics & Automation", desc:"Control logic and automation that turns sensor data into physical action." },
-      { name:"IoT Solutions", desc:"Connecting embedded devices so their data is usable in real time." },
-      { name:"Web Application Development", desc:"Frontend and backend interfaces, dashboards, and platforms." }
-    ],
-    projects:[
-      { id:"voltmeter", title:"Digital Voltmeter", category:"Embedded", featured:false,
-        summary:"An early embedded systems build that measures and displays voltage digitally.",
-        details:"Built during my early Embedded Systems and Electronics learning, this project measures voltage and displays the reading digitally, forming an early foundation in analog-to-digital measurement and embedded display logic.",
-        tags:["Embedded","Electronics","ADC"] },
-      { id:"smartcart", title:"Smart Cart System", category:"IoT", featured:false,
-        summary:"A smart cart system designed for malls and public places.",
-        details:"A complete smart cart system intended for use in malls and public places, combining embedded hardware with practical tracking and automation concepts for retail environments.",
-        tags:["Embedded","IoT","Automation"] },
-      { id:"rollmeter", title:"Rollmeter", category:"Robotics", featured:true,
-        summary:"A digital measuring wheel that converts wheel rotation into surface distance.",
-        details:"Rollmeter is a digital measuring wheel built with an ESP32 and Hall Effect sensors and magnets mounted on the wheel. As the wheel rotates, the Hall Effect sensors detect each magnet passing by, and the embedded program converts the number of detected rotations into a measured surface distance.",
-        tags:["ESP32","Hall Effect Sensors","Embedded Programming","Robotics"] },
-      { id:"irrigation", title:"Smart Irrigation System", category:"IoT", featured:true,
-        summary:"An intelligent irrigation system monitoring soil and environmental conditions.",
-        details:"An intelligent irrigation system that monitors soil moisture, temperature, soil dryness, and soil mineral-related measurements. It brings together embedded systems, IoT, smart agriculture, and automation to inform irrigation decisions from real sensor data.",
-        tags:["Embedded Systems","IoT","Smart Agriculture","Automation"] },
-      { id:"examplatform", title:"Online Examination Platform", category:"Web", featured:false,
-        summary:"A web-based examination platform for teachers and students.",
-        details:"A web-based examination platform built for teachers and students, covering online exams, data management, teacher and student functionality, and a responsive UI end to end.",
-        tags:["Web Development","Frontend","Backend","Database"] }
-    ],
-    certificates:[],
-    stats:[
-      { value:"3", suffix:"", label:"YEARS · DECI EMBEDDED & ROBOTICS" },
-      { value:"5", suffix:"+", label:"HANDS-ON PROJECTS" },
-      { value:"2", suffix:"", label:"CORE ENGINEERING DISCIPLINES" },
-      { value:"12", suffix:"+", label:"TECHNOLOGIES USED" }
-    ],
-    seo:{ title:"", desc:"", image:"" }
-  };
+  const d = {
+  profile:{
+    name:"Gamil Mamdouh El Gamil Asham",
+    shortName:"Gamil Mamdouh",
+    email:"your.email@example.com" // TODO: replace with real email
+  },
+
+  education:[
+    {
+      id:"stem",
+      title:"Assiut STEM School",
+      org:"STEM Diploma Track · Expected Graduation 2027",
+      duration:"Ongoing",
+      featured:false,
+      body:"Studying at Assiut STEM School with a GPA of 3.5 across Grades 10–11, working on practical engineering, embedded systems, electronics, programming, and scientific research projects as part of the STEM curriculum rather than purely theoretical coursework.",
+      tags:["Engineering","Electronics","Programming","Scientific Research"]
+    },
+    {
+      id:"deci",
+      title:"Digital Egypt Cubs Initiative (DECI)",
+      org:"Embedded Systems & Robotics Nanodegree · Udacity / Egypt MCIT",
+      duration:"3 Years",
+      featured:true,
+      body:"A three-year, practical nanodegree-style technology program sponsored by Egypt's Ministry of Communications and Information Technology (MCIT) and managed by Udacity. Completed five individual projects — each carried out independently from design through debugging — spanning software development, digital logic, and embedded systems and robotics, progressing through verified program levels up to Level Three: Embedded Systems and Robotics.",
+      tags:["Embedded Systems","Robotics","Electronics","Sensors","Microcontrollers","MicroPython"]
+    },
+    {
+      id:"continuous",
+      title:"Continuous Learning",
+      org:"Self-directed & project-based",
+      duration:"Ongoing",
+      featured:false,
+      body:"Extending embedded and robotics fundamentals into automation and full-stack web development — independently designing, building, and deploying three freelance Firebase-backed systems (a streaming platform, a ministry management system, and an online exam platform) end to end, from sensor to interface.",
+      tags:["Firebase","Web Development","Automation"]
+    }
+  ],
+
+  skills:[
+    {
+      key:"embedded", name:"Embedded Systems", accent:"var(--electric-blue)",
+      desc:"Low-level, sensor and microcontroller-driven development.",
+      items:["ESP32","Raspberry Pi Pico","Arduino","Sensors","ADC","UART","Hall Effect Sensors","MPU6050","MQTT","Embedded Programming"]
+    },
+    {
+      key:"robotics", name:"Robotics", accent:"var(--teal)",
+      desc:"Turning sensing into physical action and simulated autonomous control.",
+      items:["Robotics","CoppeliaSim","PioneerP3DX","Actuators","Control Systems","Automation","Prototyping"]
+    },
+    {
+      key:"programming", name:"Programming", accent:"var(--indigo)",
+      desc:"Languages and tools used across embedded and web projects.",
+      items:["Python","C/C++","MicroPython","JavaScript","HTML/CSS","Wokwi","Tinkercad","Git/GitHub"]
+    },
+    {
+      key:"web", name:"Web Development", accent:"var(--pink)",
+      desc:"Serverless, Firebase-backed interfaces and platforms.",
+      items:["Firebase Firestore","Realtime Database","Firebase Authentication","Firebase Storage","Frontend","Responsive Design"]
+    }
+  ],
+
+  services:[
+    {name:"Embedded Systems Development", desc:"Sensor and microcontroller-based builds on ESP32 and Raspberry Pi Pico, from circuit prototyping to working, tested devices."},
+    {name:"Robotics & Automation", desc:"Control logic and automation that turns sensor data into physical action, including simulated autonomous navigation in CoppeliaSim."},
+    {name:"IoT & Sensor Systems", desc:"Multi-sensor monitoring and closed-loop control systems, from soil/greenhouse sensing to distance and inclination measurement."},
+    {name:"Web & Firebase Application Development", desc:"Serverless, Firebase-backed dashboards and platforms — exam systems, streaming platforms, and management systems built end to end."}
+  ],
+
+  /* Projects are grouped with a "group" field:
+       "school"    → Assiut STEM School team engineering projects
+       "deci"      → Digital Egypt Cubs Initiative individual projects
+       "freelance" → Independent / freelance solo projects
+     The Projects section on the page renders each group as its
+     own labeled subsection so the three tracks stay clearly separate. */
+  projects:[
+    /* ---------------- School Team Projects ---------------- */
+    {
+      id:"greenhouse",
+      title:"Automated Greenhouse Control System",
+      group:"school",
+      category:"IoT",
+      featured:true,
+      summary:"An ESP32-based multi-parameter feedback control system for greenhouse agriculture, monitoring soil moisture, humidity, and irrigation water salinity.",
+      details:"Co-developed with a 4-person school team (Grade 11, 2025/2026). Implemented rule-based IF-THEN control logic with 10-second sampling and 2-minute hysteresis across two crop profiles (Basil, Okra). The system operated autonomously for 6+ hours per session and responded to threshold breaches within ≤5 seconds. Testing showed humidity reduced from 84.3% to 73.2% in ~4 minutes, TDS from 1748 to 1487 ppm in ~15 minutes, and soil moisture recovered from 34.8% to 63.5% in ~16 minutes, at 8.5W peak actuator power (~1.10 Wh/session). All 12 design requirements were met, including data logging and a wireless web interface.",
+      tags:["ESP32","DHT22","TDS Sensor","Feedback Control","Smart Agriculture"]
+    },
+    {
+      id:"rollmetric",
+      title:"Rollmetric — Digital Measuring Wheel & Inclinometer",
+      group:"school",
+      category:"Robotics",
+      featured:true,
+      summary:"A dual-purpose measuring device combining a digital measuring wheel and inclinometer, built from e-waste components.",
+      details:"Built with a 4-person school team (Grade 11, 2025/2026) using an ESP32, dual Hall-effect sensors, and an MPU6050 accelerometer. Diagnosed a magnet-spacing design flaw and corrected it (5 → 10 magnets, spacing 0.999 ± 0.0004 cm), reducing distance measurement error from 33.3% to 0.2%. Replacing an early mechanical inclinometer with the MPU6050 improved final angle error to 4.2%, meeting the project's ±5% design requirement for both measurements.",
+      tags:["ESP32","Hall Effect Sensors","MPU6050","Sensor Calibration"]
+    },
+    {
+      id:"phs",
+      title:"Solar-Powered Pumped Hydro Storage (PHS) System",
+      group:"school",
+      category:"Embedded",
+      featured:false,
+      summary:"A solar-charged closed-loop energy storage system modeled and built largely from recycled materials.",
+      details:"Designed with a 4-person school team (Grade 10, 2024/2025) using an 18V/10W solar panel, 12V DC pump, water turbine generator, and lithium batteries, modeled in Tinkercad. Through three testing iterations — fixing leakage, reducing tap area, and increasing barrel volume — the system achieved 87.1 J of stored energy in 5 minutes, reaching the 40 J design target in ~2.5 minutes, within a footprint under 0.5 m³.",
+      tags:["Solar Energy","Tinkercad","Energy Storage","Sustainability"]
+    },
+    {
+      id:"bridge",
+      title:"Hydraulic Multi-Functional Bridge",
+      group:"school",
+      category:"Embedded",
+      featured:false,
+      summary:"A multi-use bridge concept combining vehicle, pedestrian, and cyclist traffic with a working hydraulically actuated movable span.",
+      details:"Contributed to design, research, and load/force calculations for a school team project (Grade 10, 2024/2025) addressing traffic congestion at crossings. Helped construct the physical prototype using palm frond/jreed as a construction material; the hydraulically actuated movable section — allowing boat passage underneath — was functional in the completed prototype.",
+      tags:["Hydraulics","Structural Design","Prototyping"]
+    },
+
+    /* ---------------- Digital Egypt Cubs Initiative (Individual) ---------------- */
+    {
+      id:"smartdelivery",
+      title:"Smart Delivery System",
+      group:"deci",
+      category:"Robotics",
+      featured:true,
+      summary:"A two-part smart delivery system: an access-controlled control station and an autonomous simulated delivery robot.",
+      details:"Individual DECI project. Built an ESP32/MicroPython access-controlled delivery station with a 30-second lockout after 3 failed code attempts, MQTT messaging, and microSD logging, paired with an autonomous CoppeliaSim/Python delivery robot (PioneerP3DX) featuring obstacle avoidance, destination detection, and stopping within 0.20 m of its target destination.",
+      tags:["ESP32","MicroPython","MQTT","CoppeliaSim","PioneerP3DX"]
+    },
+    {
+      id:"smartparking",
+      title:"Smart Parking System",
+      group:"deci",
+      category:"Embedded",
+      featured:false,
+      summary:"Non-blocking ESP32 control logic for an automatic parking entrance barrier using ultrasonic sensing.",
+      details:"Individual DECI project. Implemented non-blocking, loop-based control logic (without Pin.irq or Timer callbacks) requiring 2 consecutive valid ultrasonic readings at or below 100 cm before classifying an arriving vehicle, reducing false triggers. The barrier opened automatically when space was available and closed after entry or a 30-second timeout, reporting status over UART.",
+      tags:["ESP32","Ultrasonic Sensor","State Machine","UART"]
+    },
+    {
+      id:"voltmeter",
+      title:"Embedded Voltmeter",
+      group:"deci",
+      category:"Embedded",
+      featured:false,
+      summary:"A Raspberry Pi Pico ADC-based voltmeter with signal averaging and a seven-segment display.",
+      details:"Individual DECI project. Read an analog signal via the Pico's ADC, applied averaging to reduce fluctuations and button debouncing for reliable input, then used an edge-triggered interrupt and timer-based display scanning to drive a four-digit seven-segment display without blocking other logic.",
+      tags:["Raspberry Pi Pico","ADC","Seven-Segment Display","MicroPython"]
+    },
+    {
+      id:"digitalinterface",
+      title:"Digital Device-Control Interface",
+      group:"deci",
+      category:"Embedded",
+      featured:false,
+      summary:"A passcode-gated microcontroller interface combining digital logic theory with embedded programming.",
+      details:"Individual DECI project. Built the circuit in the Wokwi simulator, wiring pushbuttons, LEDs, and a multiplexer to a Raspberry Pi Pico, and implemented passcode-checking control logic translating button input sequences into binary comparisons using AND/OR/NOT gate logic.",
+      tags:["Raspberry Pi Pico","Wokwi","Digital Logic","MicroPython"]
+    },
+    {
+      id:"adventuregame",
+      title:"Adventure Game",
+      group:"deci",
+      category:"Programming",
+      featured:false,
+      summary:"A text-based Python adventure game with branching outcomes and state tracking.",
+      details:"Individual DECI project. Built a console-based game using input(), if/else branching, and while loops, with random events, game-state tracking (e.g. total_score), input validation, and adherence to PEP 8 style conventions across a fully playable, replayable experience with multiple distinct endings.",
+      tags:["Python","Control Flow","Input Validation"]
+    },
+
+    /* ---------------- Independent / Freelance Projects ---------------- */
+    {
+      id:"examplatform",
+      title:"Online Exam / Quiz System",
+      group:"freelance",
+      category:"Web",
+      featured:true,
+      summary:"A fully serverless exam platform with five question types, real-time integrity monitoring, and a live admin dashboard.",
+      details:"Sole developer. Two static HTML files — a student exam client and an admin dashboard — backed by Firebase Realtime Database with no custom backend. Supports Multiple Choice, Multi-select, True/False, Matching, and Essay questions with per-question and master timers, detects tab switching/DevTools/right-click and other integrity violations, and gives admins full control over question banks, access codes, live results, and manual score overrides.",
+      tags:["Firebase Realtime Database","JavaScript","Exam Integrity","Admin Dashboard"]
+    },
+    {
+      id:"hymnministry",
+      title:"St. Mark's Church Hymn Ministry Management System",
+      group:"freelance",
+      category:"Web",
+      featured:false,
+      summary:"An Arabic (RTL), Firebase-backed system managing students, attendance, exams, and leaderboards for a church hymn ministry.",
+      details:"Sole developer, including a post-launch audit. A single self-contained HTML file using Firebase Realtime Database, Firebase Storage, and SheetJS for Excel export, built right-to-left in Arabic. Manages student records, weekly meeting and Mass attendance with parent follow-up, an exam/gradebook module with percentage and letter grading, and a leaderboard system across 8 hymn skill levels. A follow-up audit resolved a startup race condition and an XSS gap, added handling for unhandled Firebase errors, fixed a timer leak, and removed unnecessary re-rendering.",
+      tags:["Firebase","Arabic/RTL","SheetJS","Data Management"]
+    },
+    {
+      id:"streaming",
+      title:"Thyatira Team — Entertainment Streaming Platform",
+      group:"freelance",
+      category:"Web",
+      featured:false,
+      summary:"A streaming platform for a theater group's recorded productions, with access codes and anti-piracy deterrents.",
+      details:"Sole developer. Two self-contained HTML files — a public viewer and an admin dashboard — backed entirely by Firebase Firestore, Authentication, and Security Rules, serving video via YouTube and Google Drive rather than a custom media server. The admin dashboard generates and manages bulk access codes with configurable expiry, device limits, and usage analytics; the viewer includes a moving watermark, tab-loss/DevTools detection, and right-click/keyboard-shortcut restrictions as deterrents against casual piracy (not true DRM).",
+      tags:["Firebase Firestore","Firebase Auth","Security Rules","Anti-Piracy"]
+    }
+  ],
+
+  // Certificate library — 33 distinct certificates extracted from the
+  // supplied certificate files (duplicate scanned images of the same
+  // certificate/verification code have been omitted; see Technical
+  // Portfolio §8 for the full accounting).
+  certificates:[
+    { id:"cert-01", name:"Cloud Basics: Development and Basic Concepts (CRA Training Program)", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-02", name:"SQL Intermediate", issuer:"Sololearn", date:"Oct 2025", category:"Programming & Web", featured:false },
+    { id:"cert-03", name:"Introduction to SQL", issuer:"Sololearn", date:"Oct 2025", category:"Programming & Web", featured:false },
+    { id:"cert-04", name:"Digital Egypt Cubs Initiative — Level Two", issuer:"Udacity / Egypt MCIT", date:"Oct 2024", category:"Embedded Systems", featured:true },
+    { id:"cert-05", name:"Fundamentals of Digital Marketing (Maharat min Google)", issuer:"Google", date:"Jul 2024", category:"Professional Skills", featured:false },
+    { id:"cert-06", name:"Python Developer", issuer:"Sololearn", date:"Feb 2025", category:"Programming & Web", featured:false },
+    { id:"cert-07", name:"AI for Beginners", issuer:"HP LIFE", date:"", category:"AI & Cloud", featured:false },
+    { id:"cert-08", name:"AI Basic: Overview of AI (CRA Training Program)", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-09", name:"Artificial Intelligence and Applications", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-10", name:"Artificial Intelligence Technology and Applications", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-11", name:"Digital Egypt Cubs Initiative — Level Three: Embedded Systems and Robotics", issuer:"Udacity / Egypt MCIT", date:"Oct 2025", category:"Embedded Systems", featured:true },
+    { id:"cert-12", name:"Microprocessors and Microcontrollers (Professional Certificate Program)", issuer:"Academy Europe Open University", date:"Dec 2025", category:"Embedded Systems", featured:true },
+    { id:"cert-13", name:"Data Management and Analysis (CRA Training Program)", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-14", name:"Data Management and Analytics", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-15", name:"Python Machine Learning: From Beginner to Pro", issuer:"Udemy (Learnify IT)", date:"Mar 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-16", name:"Hands-On Python Machine Learning with Real World Projects", issuer:"Udemy (Sayman Creative Institute)", date:"Mar 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-17", name:"The Best ChatGPT & AI Course: Make Money With AI", issuer:"Udemy (Gerard Yadav)", date:"Mar 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-18", name:"HTML 5 With Quizzes And Python 3 Complete Course", issuer:"Udemy (Horizon Tech)", date:"Mar 2025", category:"Programming & Web", featured:false },
+    { id:"cert-19", name:"Python for Everyone: Master the Basics of Programming", issuer:"Udemy (Sayman Creative Institute)", date:"Jun 2025", category:"Programming & Web", featured:false },
+    { id:"cert-20", name:"Development and Basic Concepts of Cloud Computing", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-21", name:"Effective Leadership", issuer:"HP LIFE", date:"", category:"Professional Skills", featured:false },
+    { id:"cert-22", name:"Effective Presentations", issuer:"HP LIFE", date:"Aug 2026", category:"Professional Skills", featured:false },
+    { id:"cert-23", name:"Tech for Everyone", issuer:"Sololearn", date:"Mar 2025", category:"Programming & Web", featured:false },
+    { id:"cert-24", name:"Python", issuer:"Kaggle", date:"Feb 2025", category:"Programming & Web", featured:false },
+    { id:"cert-25", name:"Information Representation and Data Organization (CRA Training Program)", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-26", name:"Introduction to Modern AI", issuer:"Cisco Networking Academy", date:"Aug 2026", category:"AI & Cloud", featured:false },
+    { id:"cert-27", name:"Overview of AI", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-28", name:"Python Programming Basics", issuer:"Huawei ICT Academy", date:"Dec 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-29", name:"Collaborative Artificial Intelligence — A Foundation Course", issuer:"Udemy (Prince Patni)", date:"Mar 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-30", name:"Object-Oriented Programming (OOP) — Learn to Code Faster", issuer:"Udemy (SDE Arts, Ahmed El Mohandes)", date:"Jun 2025", category:"Programming & Web", featured:false },
+    { id:"cert-31", name:"HTML5 CSS3 and JavaScript for Beginners: From Zero to Hero", issuer:"Udemy (Mehmood Khalil)", date:"Mar 2025", category:"Programming & Web", featured:false },
+    { id:"cert-32", name:"Numpy For Data Science — Real Time Experience", issuer:"Udemy (Data Science Lovers)", date:"Mar 2025", category:"AI & Cloud", featured:false },
+    { id:"cert-33", name:"Python For Data Science — Real Time Experience", issuer:"Udemy (Data Science Lovers)", date:"Mar 2025", category:"AI & Cloud", featured:false }
+  ],
+
+  stats:[
+    {value:"3", suffix:"", label:"YEARS · DECI EMBEDDED & ROBOTICS"},
+    {value:"12", suffix:"", label:"HANDS-ON TECHNICAL PROJECTS"},
+    {value:"33", suffix:"", label:"CERTIFICATIONS COMPLETED"},
+    {value:"2", suffix:"", label:"CORE ENGINEERING DISCIPLINES"}
+  ]
+};
+  d.profile.photo = '';
+  d.seo = { title:'', desc:'', image:'' };
+  return d;
 }
 
 let DATA = null;
@@ -800,7 +992,30 @@ function setSync(state){
    reordering several items) collapse into a single write.
    ============================================================ */
 let autoSyncTimer = null;
+let cloudReady = false; // true only after the live document has been read
+async function loadFromFirestore(){
+  setSync('busy');
+  const snap = await PORTFOLIO_DOC.get({ source:'server' });
+  if(snap.exists){
+    const previous = localStorage.getItem(STORAGE_KEY);
+    if(previous) localStorage.setItem(STORAGE_KEY + '_backup', previous);
+    DATA = Object.assign(defaultData(), snap.data());
+  } else {
+    DATA = defaultData();
+  }
+  if(!DATA.seo) DATA.seo = { title:'', desc:'', image:'' };
+  if(DATA.profile.photo === undefined) DATA.profile.photo = '';
+  persistLocal();
+  renderAll();
+  cloudReady = true;
+  if(snap.exists) setSync('synced');
+}
 async function syncToFirestore(){
+  if(!cloudReady){
+    setSync('error');
+    toast('Not saved online: live content was not loaded. Reload the page.', 'error');
+    return false;
+  }
   setSync('busy');
   try{
     await PORTFOLIO_DOC.set(exportableData());
@@ -852,11 +1067,15 @@ function attemptLogin(){
 auth.onAuthStateChanged(user=>{
   if(user){ unlockApp(); } else { lockApp(); }
 });
-function unlockApp(){
+async function unlockApp(){
+  try{ await loadFromFirestore(); }
+  catch(err){ setSync('error'); toast('Could not load live content: ' + err.message, 'error'); }
   document.getElementById('loginGate').style.display = 'none';
   document.getElementById('appShell').classList.add('on');
 }
 function lockApp(){
+  cloudReady = false;
+  clearTimeout(autoSyncTimer);
   document.getElementById('appShell').classList.remove('on');
   document.getElementById('loginGate').style.display = 'flex';
   document.getElementById('gatePass').value = '';
@@ -918,7 +1137,7 @@ function fieldHtml(f, value){
     return `<div class="field checkbox-field"><label class="switch-row"><input type="checkbox" id="f_${f.key}" ${value?'checked':''}><span class="switch"></span>${esc(f.label)}</label>${hint}</div>`;
   }
   if(f.type === 'select'){
-    const opts = f.options.map(o=>`<option value="${esc(o.value)}" ${o.value===value?'selected':''}>${esc(o.label)}</option>`).join('');
+    const opts = f.options.map(o=>`<option value="${esc(o.value)}" ${o.value===(value||'')?'selected':''}>${esc(o.label)}</option>`).join('');
     return `<div class="field">${label}<select id="f_${f.key}">${opts}</select>${hint}</div>`;
   }
   if(f.type === 'tags'){
@@ -1126,11 +1345,6 @@ function wireFileField(key){
       });
 
       const pointer = RTDB_PTR_PREFIX + fileKey;
-      // If this field already pointed at an older file, clean it up so
-      // the database doesn't accumulate orphaned records.
-      if(isRtdbPointer(hidden.value) && hidden.value !== pointer){
-        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
-      }
       fileRecordCache.set(pointer, { name: file.name, kind, dataUrl, size: dataUrl.length });
       hidden.value = pointer;
       preview.innerHTML = fileChipHtmlResolved(dataUrl, kind, file.name);
@@ -1148,9 +1362,6 @@ function wireFileField(key){
   });
   if(removeBtn){
     removeBtn.addEventListener('click', ()=>{
-      if(isRtdbPointer(hidden.value)){
-        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
-      }
       hidden.value = '';
       preview.innerHTML = '<span class="file-empty">No file attached</span>';
     });
@@ -1204,11 +1415,6 @@ function wireImageField(key){
       });
 
       const pointer = RTDB_PTR_PREFIX + fileKey;
-      // If this field already pointed at an older image, clean it up so
-      // the database doesn't accumulate orphaned records.
-      if(isRtdbPointer(hidden.value) && hidden.value !== pointer){
-        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
-      }
       fileRecordCache.set(pointer, { name: file.name, kind:'image', dataUrl, size: dataUrl.length });
       hidden.value = pointer;
       preview.innerHTML = `<img src="${dataUrl}" alt="">`;
@@ -1227,9 +1433,6 @@ function wireImageField(key){
   if(removeBtn){
     removeBtn.addEventListener('click', ()=>{
       if(!hidden.value){ toast('No image attached.'); return; }
-      if(isRtdbPointer(hidden.value)){
-        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
-      }
       hidden.value = '';
       preview.innerHTML = '<span class="image-preview-empty">NO IMAGE</span>';
       btn.textContent = 'Upload image';
@@ -1239,11 +1442,11 @@ function wireImageField(key){
 
 function openItemForm({title, schema, data, onSave}){
   document.getElementById('itemModalTitle').textContent = title;
-  document.getElementById('itemModalBody').innerHTML = schema.map(f => fieldHtml(f, data ? data[f.key] : (f.type==='checkbox'? false : (f.type==='tags'?[]:'')))).join('');
+  document.getElementById('itemModalBody').innerHTML = schema.map(f => fieldHtml(f, data ? data[f.key] : (f.type==='checkbox'? false : (f.type==='tags'?[]:(f.type==='select'?f.options[0].value:''))))).join('');
   schema.forEach(f => { if(f.type === 'file') wireFileField(f.key); if(f.type === 'image') wireImageField(f.key); });
   hydrateFilePreviews(schema, data);
   hydrateImagePreviews(schema, data);
-  currentSave = { schema, onSave };
+  currentSave = { schema, onSave, previous: data ? { ...data } : null };
   document.getElementById('itemModal').classList.add('open');
   const firstInput = document.getElementById('itemModalBody').querySelector('input,textarea,select');
   if(firstInput) setTimeout(()=>firstInput.focus(), 50);
@@ -1254,7 +1457,7 @@ document.getElementById('itemModalCancel').addEventListener('click', closeItemFo
 document.getElementById('itemModal').addEventListener('click', e=>{ if(e.target.id==='itemModal') closeItemForm(); });
 document.getElementById('itemModalSave').addEventListener('click', ()=>{
   if(!currentSave) return;
-  const { schema, onSave } = currentSave;
+  const { schema, onSave, previous } = currentSave;
   const result = {};
   for(const f of schema){
     const node = document.getElementById('f_'+f.key);
@@ -1268,6 +1471,13 @@ document.getElementById('itemModalSave').addEventListener('click', ()=>{
     }
   }
   onSave(result);
+  schema.forEach(f=>{
+    if((f.type !== 'file' && f.type !== 'image') || !previous) return;
+    const old = previous[f.key];
+    if(isRtdbPointer(old) && old !== result[f.key]){
+      rtdb.ref('files/' + old.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
+    }
+  });
   closeItemForm();
 });
 
@@ -1276,6 +1486,7 @@ function askConfirm(title, body, onOk){
   document.getElementById('confirmTitle').textContent = title;
   document.getElementById('confirmBody').textContent = body;
   confirmCb = onOk;
+  document.getElementById('confirmOk').textContent = 'Delete';
   document.getElementById('confirmModal').classList.add('open');
 }
 document.getElementById('confirmCancel').addEventListener('click', ()=>{ document.getElementById('confirmModal').classList.remove('open'); confirmCb=null; });
@@ -1520,6 +1731,12 @@ document.getElementById('addServiceBtn').addEventListener('click', ()=>{
 const projectsSchema = [
   { key:'title', label:'Title', required:true },
   { key:'category', label:'Category', required:true, placeholder:'Embedded / Robotics / IoT / Web' },
+  { key:'group', label:'Section on the site', type:'select', options:[
+    {value:'school',label:'School Team Projects'},
+    {value:'deci',label:'Digital Egypt Cubs Initiative'},
+    {value:'freelance',label:'Independent / Freelance'},
+    {value:'',label:'Other'}
+  ]},
   { key:'image', label:'Project image', type:'image', hint:'Cover photo shown on the project card. JPG or PNG, resized automatically.' },
   { key:'featured', label:'Feature this project', type:'checkbox' },
   { key:'summary', label:'Short summary', type:'textarea', required:true },
@@ -1742,6 +1959,14 @@ function exportableData(){
 function refreshJsonPreview(){
   document.getElementById('jsonPreview').textContent = JSON.stringify(exportableData(), null, 2);
 }
+document.getElementById('restoreBtn').addEventListener('click', ()=>{
+  askConfirm('Restore original content?', 'This replaces everything online with the original 12 projects and 33 certificates. Your own edits will be lost.', ()=>{
+    DATA = defaultData();
+    commit(); renderAll(); refreshJsonPreview();
+    toast('Original content restored.','success');
+  });
+  document.getElementById('confirmOk').textContent = 'Restore';
+});
 document.getElementById('refreshJsonBtn').addEventListener('click', refreshJsonPreview);
 document.getElementById('copyJsonBtn').addEventListener('click', ()=>{
   refreshJsonPreview();
@@ -1786,15 +2011,10 @@ document.getElementById('pushFirestoreBtn').addEventListener('click', async ()=>
   if(ok) toast('Pushed current data to Firestore.','success');
 });
 document.getElementById('pullFirestoreBtn').addEventListener('click', async ()=>{
-  setSync('busy');
+  clearTimeout(autoSyncTimer);
   try{
-    const snap = await PORTFOLIO_DOC.get();
-    if(!snap.exists){ throw new Error('No document found yet — push first.'); }
-    DATA = Object.assign(defaultData(), snap.data());
-    persistLocal();
-    renderAll();
-    setSync('synced');
-    toast('Pulled data from Firestore.','success');
+    await loadFromFirestore();
+    toast('Loaded the latest content.','success');
   }catch(err){
     setSync('error');
     toast('Pull failed: ' + err.message, 'error');
